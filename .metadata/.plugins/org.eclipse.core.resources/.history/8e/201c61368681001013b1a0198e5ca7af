@@ -1,0 +1,31 @@
+package Test;
+
+import org.testng.annotations.Test;
+
+import pages.LoginorangeHRM;
+
+import org.testng.annotations.BeforeTest;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterTest;
+
+public class TestGoogle {
+  @Test
+  public void f() throws Exception {
+	  WebDriver driver=new ChromeDriver();
+		driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		LoginorangeHRM l=new LoginorangeHRM(driver);
+		
+		Thread.sleep(10000);
+		l.enterUn("Admin");
+		l.enterPW("admin123");
+  }
+  @BeforeTest
+  public void beforeTest() {
+  }
+
+  @AfterTest
+  public void afterTest() {
+  }
+
+}
